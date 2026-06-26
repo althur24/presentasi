@@ -203,6 +203,26 @@
     }
   });
 
+  // === Scale Presentation ===
+  function scalePresentation() {
+    const presentation = document.querySelector('.presentation');
+    if (!presentation) return;
+    
+    const windowWidth = window.innerWidth;
+    const windowHeight = window.innerHeight;
+    
+    // Target dimensions based on CSS
+    const targetWidth = 1440;
+    const targetHeight = 810;
+    
+    // Calculate scale to fit
+    const scale = Math.min(windowWidth / targetWidth, windowHeight / targetHeight);
+    
+    presentation.style.transform = `translate(-50%, -50%) scale(${scale})`;
+  }
+
+  window.addEventListener('resize', scalePresentation);
+
   // === Initialize ===
   function init() {
     // Ensure first slide is active
@@ -215,6 +235,7 @@
     });
 
     updateUI();
+    scalePresentation();
 
     // Trigger initial slide animations
     triggerSlideAnimations(slides[0]);
